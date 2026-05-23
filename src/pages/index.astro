@@ -1,0 +1,1111 @@
+---
+
+import Layout from '@/layouts/Layout.astro';
+
+import HeroKeyLogo from '@/assets/hero-key-logo.webp';
+import HeroKeyBackground from '@/assets/hero-key-background.webp'; 
+import LogoV from '@/assets/logo-vi.svg';
+import PlayButtonIcon from '@/assets/play-button.svg';
+import LogoCutted from '@/assets/logo-cutted.svg';
+import LogoPs5 from '@/assets/ps5.svg';
+import LogoXbox from '@/assets/xbox.svg';
+import FullLogo from '@/assets/full-logo.webp';
+
+const gtaLogo =
+  "https://www.rockstargames.com/VI/_next/image?q=75&url=%2FVI%2F_next%2Fstatic%2Fmedia%2Fvi.b9b99ab9.png&w=3840";
+
+const outroImage =
+  "https://www.rockstargames.com/VI/_next/static/media/outro.2c0d9738.jpg";
+
+const characters = [
+  {
+    name: "Jason Duval",
+    phrase: "Jason wants an easy life, but things just keep getting harder.",
+    text: "Jason grew up around grifters and crooks. After a stint in the Army, he found himself in the Keys doing what he knows best, working for local drug runners.",
+    image:
+      "https://www.rockstargames.com/VI/_next/image?q=75&url=%2FVI%2F_next%2Fstatic%2Fmedia%2FJason_Duval_01.6e287338.jpg&w=3840",
+  },
+  {
+    name: "Lucia Caminos",
+    phrase: "Only smart moves from here.",
+    text: "Fresh out of prison and ready to change the odds in her favor, Lucia is committed to her plan no matter what it takes.",
+    image:
+      "https://www.rockstargames.com/VI/_next/image?q=75&url=%2FVI%2F_next%2Fstatic%2Fmedia%2FLucia_Caminos_01.f5023e0f.jpg&w=3840",
+  },
+  {
+    name: "Cal Hampton",
+    phrase: "What if everything on the internet was true?",
+    text: "Jason's friend and a fellow associate of Brian's, Cal feels safest hanging at home and listening to Coast Guard comms.",
+    image:
+      "https://www.rockstargames.com/VI/_next/image?q=75&url=%2FVI%2F_next%2Fstatic%2Fmedia%2FCal_Hampton_01.86793e65.jpg&w=3840",
+  },
+  {
+    name: "Boobie Ike",
+    phrase: "It's all about heart — the Jack of Hearts.",
+    text: "Boobie is a local Vice City legend with an empire spanning real estate, nightlife, and music.",
+    image:
+      "https://www.rockstargames.com/VI/_next/image?q=75&url=%2FVI%2F_next%2Fstatic%2Fmedia%2FBoobie_Ike_01.8aee3bef.jpg&w=3840",
+  },
+  {
+    name: "Dre'Quan Priest",
+    phrase: "Only Raw... Records.",
+    text: "Dre'Quan was always more of a hustler than a gangster. Breaking into music was always the goal.",
+    image:
+      "https://www.rockstargames.com/VI/_next/image?q=75&url=%2FVI%2F_next%2Fstatic%2Fmedia%2FDreQuan_Priest_01.10a7473c.jpg&w=3840",
+  },
+  {
+    name: "Real Dimez",
+    phrase: "Viral videos. Viral hooks.",
+    text: "Bae-Luxe and Roxy turned local trouble into tracks, social media momentum, and a shot at fame.",
+    image:
+      "https://www.rockstargames.com/VI/_next/image?q=75&url=%2FVI%2F_next%2Fstatic%2Fmedia%2FReal_Dimez_01.c74db009.jpg&w=3840",
+  },
+  {
+    name: "Raul Bautista",
+    phrase: "Experience counts.",
+    text: "Raul is a seasoned bank robber always on the hunt for talent ready to take bigger risks.",
+    image:
+      "https://www.rockstargames.com/VI/_next/image?q=75&url=%2FVI%2F_next%2Fstatic%2Fmedia%2FRaul_Bautista_01.b4438643.jpg&w=3840",
+  },
+  {
+    name: "Brian Heder",
+    phrase: "Nothing better than a Mudslide at sunset.",
+    text: "Brian is a classic drug runner from the golden age of smuggling in the Keys.",
+    image:
+      "https://www.rockstargames.com/VI/_next/image?q=75&url=%2FVI%2F_next%2Fstatic%2Fmedia%2FBrian_Heder_01.10393e61.jpg&w=3840",
+  },
+];
+
+const locations = [
+  {
+    name: "Vice City",
+    text: "Luces, playas, trafico, musica y excesos bajo el sol de Leonida.",
+    image:
+      "https://www.rockstargames.com/VI/_next/image?q=75&url=%2FVI%2F_next%2Fstatic%2Fmedia%2FVice_City_01.332891cf.jpg&w=3840",
+  },
+  {
+    name: "Leonida Keys",
+    text: "Carreteras sobre el agua, moteles, muelles y rutas perfectas para escapar.",
+    image:
+      "https://www.rockstargames.com/VI/_next/image?q=75&url=%2FVI%2F_next%2Fstatic%2Fmedia%2FLeonida_Keys_02.fa5d8dc9.jpg&w=3840",
+  },
+  {
+    name: "Grassrivers",
+    text: "Pantanos, agua, naturaleza y una ciudad que se asoma en el horizonte.",
+    image:
+      "https://www.rockstargames.com/VI/_next/image?q=75&url=%2FVI%2F_next%2Fstatic%2Fmedia%2FGrassrivers_02.9d9c5cbf.jpg&w=3840",
+  },
+  {
+    name: "Port Gellhorn",
+    text: "Una costa olvidada, llena de negocios turbios y oportunidades peligrosas.",
+    image:
+      "https://www.rockstargames.com/VI/_next/image?q=75&url=%2FVI%2F_next%2Fstatic%2Fmedia%2FPort_Gellhorn_02.fef56516.jpg&w=3840",
+  },
+  {
+    name: "Ambrosia",
+    text: "Luces industriales, humo, carreteras nocturnas y tension en cada esquina.",
+    image:
+      "https://www.rockstargames.com/VI/_next/image?q=75&url=%2FVI%2F_next%2Fstatic%2Fmedia%2FAmbrosia_02.ec311051.jpg&w=3840",
+  },
+  {
+    name: "Mount Kalaga",
+    text: "Montanas, helicopteros, cielo abierto y una Leonida fuera de la ciudad.",
+    image:
+      "https://www.rockstargames.com/VI/_next/image?q=75&url=%2FVI%2F_next%2Fstatic%2Fmedia%2FMount_Kalaga_National_Park_02.ec9a34c4.jpg&w=3840",
+  },
+];
+
+const trailers = [
+  {
+    name: "Trailer 1",
+    image: "https://www.rockstargames.com/VI/_next/static/media/heroKeyArt_mobile.9d16011a.jpg",
+    href: "#trailer",
+  },
+  {
+    name: "Trailer 2",
+    image: "https://www.rockstargames.com/VI/_next/static/media/outro.2c0d9738.jpg",
+    href: "#trailer",
+  },
+];
+---
+
+<Layout>
+	<div id="logo-mask" class="fixed top-0 left-0 w-full h-screen z-40 pointer-events-none">
+			<section>
+			<picture id="hero-key" class="h-screen scale-125 block overflow-hidden fixed">
+		
+    		<img 
+	  		id="hero-key-logo"
+	  		src={HeroKeyLogo.src}
+	  		class="absolute w-full h-full object-cover"
+	 		/>
+
+	 		<img 
+	  		id="hero-key-background"
+	  		src={HeroKeyBackground.src}
+	  		class=" w-full h-full object-cover"
+	 		/>
+			</picture>
+			</section>
+	</div>
+
+  <img
+  id="full-logo-transition"
+  src={FullLogo.src}
+  alt="Grand Theft Auto VI"
+  class="full-logo-transition"
+/>
+
+	<div id="hero-ui" class="fixed flex flex-col items-center justify-between h-screen px-6 md:px-20 py-12 md:py-16 w-full z-50 pointer-events-none">
+  <header id="hero-header" class="flex justify-between items-center w-full pointer-events-auto">
+    <LogoV class="size-11 text-white hover:text-yellow-100 transition-colors duration-500 cursor-pointer" />
+
+    <button
+      id="menu-button"
+      class="grid size-12 place-items-center text-white hover:text-yellow-100 transition-colors duration-500"
+      aria-label="Abrir menu"
+    >
+      <span class="menu-lines"></span>
+    </button>
+  </header>
+
+  <button id="hero-trailer-button" class="cursor-pointer inline-block pointer-events-auto">
+    <PlayButtonIcon
+      id="hero-play-button"
+      class="text-white absolute inset-0 size-32 m-auto backdrop-blur-3xl rounded-full hover:scale-110 transition-transform duration-500"
+    />
+  </button>
+
+<footer id="hero-footer" class="absolute bottom-8 m-auto text-center pointer-events-none">
+  <LogoCutted class="text-white w-38 mx-auto drop-shadow-[0_0_2px_rgba(255,255,255,.5),_0_0_8px_#000]" />
+	<span class="absolute uppercase tracking-[6px] whitespace-nowrap text-center top-[51px] font-medium text-shadow-[0_0_2px_rgba(255,255,255,.5),_0_0_8px_#000] left-1/2 -translate-x-1/2 ">
+	watch trailer 1
+
+	</span>
+</footer>
+</div>
+
+<button
+    id="trailer-arrow"
+    class="trailer-arrow pointer-events-auto"
+    aria-label="Ver trailer"
+  >
+    <span class="trailer-label">Watch Trailer 1</span>
+
+    <svg
+      class="trailer-chevron"
+      viewBox="0 0 80 54"
+      aria-hidden="true"
+    >
+      <path d="M8 8 L40 46 L72 8" />
+    </svg>
+  </button>
+
+  <div id="site-menu" class="site-menu" aria-hidden="true">
+  <div class="menu-preview">
+    <img id="menu-preview-image" src={characters[0].image} alt="" />
+    <LogoV class="menu-preview-logo" />
+  </div>
+
+  <div class="menu-panel">
+    <button id="menu-close" class="menu-close" aria-label="Cerrar menu">×</button>
+
+    <div class="menu-tabs">
+      <button class="menu-tab active" data-menu-tab="people">People</button>
+      <button class="menu-tab" data-menu-tab="places">Places</button>
+      <button class="menu-tab" data-menu-tab="trailers">Trailers</button>
+    </div>
+
+    <div class="menu-list active" data-menu-list="people">
+      {characters.map((character) => (
+        <a href="#personajes" class="menu-link" data-image={character.image}>
+          {character.name}
+        </a>
+      ))}
+    </div>
+
+    <div class="menu-list" data-menu-list="places">
+      {locations.map((location) => (
+        <a href="#leonida" class="menu-link" data-image={location.image}>
+          {location.name}
+        </a>
+      ))}
+    </div>
+
+    <div class="menu-list" data-menu-list="trailers">
+      {trailers.map((trailer) => (
+        <a href={trailer.href} class="menu-link" data-image={trailer.image}>
+          {trailer.name}
+        </a>
+      ))}
+    </div>
+  </div>
+</div>
+
+	<section id="intro-scroll-space" class="h-[240vh]"></section>
+
+	<main id="content" class="relative z-20">
+    <section id="historia" class="vice-editorial-section">
+  <div class="vice-editorial-glow"></div>
+
+  <div class="vice-editorial-content reveal">
+    <h1>Vice City, USA.</h1>
+
+    <p>
+      Jason and Lucia have always known the deck is stacked against them. But
+      when an easy score goes wrong, they find themselves on the darkest side of
+      the sunniest place in America, in the middle of a criminal conspiracy
+      stretching across the state of Leonida — forced to rely on each other more
+      than ever if they want to make it out alive.
+    </p>
+  </div>
+</section>
+
+    <section id="personajes" class="bg-black">
+      {
+        characters.map((character, index) => (
+          <article class:list={["character-section", index % 2 === 1 && "reverse"]}>
+            <div class="character-image reveal">
+              <img src={character.image} alt={character.name} />
+            </div>
+            <div class="character-content reveal">
+              <p class="kicker">{character.phrase}</p>
+              <h2>{character.name}</h2>
+              <p>{character.text}</p>
+            </div>
+          </article>
+        ))
+      }
+    </section>
+
+    <section class="official-section only-leonida min-h-screen grid place-items-center text-center px-6 md:px-20 py-28 overflow-hidden">
+      <img src={outroImage} alt="Only in Leonida" class="section-bg" />
+      <div class="section-shadow center"></div>
+      <div class="reveal relative max-w-4xl">
+        <p class="kicker">Only in Leonida</p>
+        <h2 class="official-title">Neon glows.</h2>
+        <p class="official-text mx-auto">
+          When the sun fades and the neon glows, everyone has something to gain
+          and more to lose.
+        </p>
+      </div>
+    </section>
+
+    <section id="leonida" class="bg-[#070609] px-6 md:px-20 py-28">
+      <div class="reveal mb-16 max-w-5xl">
+        <p class="kicker">Visit Leonida</p>
+        <h2 class="official-title">Destinations</h2>
+        <p class="official-text">Tour a few of the must-see destinations across the sunshine state.</p>
+      </div>
+
+      <div class="location-track">
+        {
+          locations.map((location) => (
+            <article class="location-card reveal">
+              <img src={location.image} alt={location.name} />
+              <div>
+                <span>Explore</span>
+                <h3>{location.name}</h3>
+                <p>{location.text}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section id="trailer" class="grid min-h-screen items-center gap-10 bg-[#0d0c12] px-6 py-28 md:grid-cols-[0.7fr_1.3fr] md:px-20">
+      <div class="reveal max-w-xl">
+        <p class="kicker">Watch the trailer</p>
+        <h2 class="official-title">Trailer 1</h2>
+        <p class="official-text">
+          Bloque de trailer inspirado en la pagina oficial de Rockstar.
+        </p>
+      </div>
+
+      <div class="video-frame reveal">
+        <iframe
+          src="https://www.youtube.com/embed/QdBZY2fkU-0"
+          title="Grand Theft Auto VI Trailer 1"
+          class="h-full w-full"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </section>
+		<section id="lanzamiento" class="release-section min-h-screen grid place-items-center text-center px-6 md:px-20 py-28 overflow-hidden">
+  <img
+    src="https://www.rockstargames.com/VI/_next/static/media/outro.2c0d9738.jpg"
+    alt=""
+    class="release-bg"
+  />
+
+  <div class="release-shadow"></div>
+
+  <div class="release-content reveal">
+    <p class="kicker">Coming</p>
+
+    <h2 class="release-title">
+      November 19<br />
+      2026
+    </h2>
+
+    <p class="release-text">
+      Available on
+    </p>
+
+    <div class="platforms">
+      <div class="platform-card">
+        <LogoPs5 class="platform-logo" />
+        <span>PlayStation 5</span>
+      </div>
+
+      <div class="platform-card">
+        <LogoXbox class="platform-logo" />
+        <span>Xbox Series X|S</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <section class="official-section wishlist min-h-screen grid place-items-center text-center px-6 md:px-20 py-28 overflow-hidden">
+      <img src={outroImage} alt="" class="section-bg" />
+      <div class="section-shadow center"></div>
+
+      <div class="reveal relative grid justify-items-center">
+        <img src={gtaLogo} alt="Grand Theft Auto VI" class="w-[min(520px,82vw)] mb-10" />
+        <p class="kicker">Coming</p>
+        <h2 class="official-title">November 19<br />2026</h2>
+        <p class="mt-6 text-lg font-bold uppercase tracking-[0.18em] text-white/80">
+          PlayStation 5 / Xbox Series X|S
+        </p>
+      </div>
+    </section>
+
+	<section id="lanzamiento" class="release-section min-h-screen grid place-items-center text-center px-6 md:px-20 py-28 overflow-hidden">
+  <img
+    src="https://www.rockstargames.com/VI/_next/static/media/outro.2c0d9738.jpg"
+    alt=""
+    class="release-bg"
+  />
+
+  <div class="release-shadow"></div>
+
+  <div class="release-content reveal">
+    <p class="kicker">Coming</p>
+
+    <h2 class="release-title">
+      November 19<br />
+      2026
+    </h2>
+
+    <p class="release-text">
+      Available on
+    </p>
+
+    <div class="platforms">
+      <div class="platform-card">
+        <LogoPs5 class="platform-logo" />
+        <span>PlayStation 5</span>
+      </div>
+
+      <div class="platform-card">
+        <LogoXbox class="platform-logo" />
+        <span>Xbox Series X|S</span>
+      </div>
+    </div>
+  </div>
+</section>
+	
+  </main>
+
+	
+
+</Layout>
+
+<style>
+	#logo-mask {
+		background: white;
+		mask-image: url("/logo-stack.svg");
+		mask-position: center 25%;
+		mask-repeat: no-repeat;
+		mask-size: clamp(5000vh, 3500%, 0vh);
+	}
+
+	.official-section {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .section-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  scale: 1;
+}
+
+  .section-shadow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.28) 58%, rgba(0, 0, 0, 0.76)),
+      linear-gradient(to top, #050505, transparent 55%);
+  }
+
+  .section-shadow.center {
+    background: linear-gradient(to top, #050505, rgba(0, 0, 0, 0.18), #050505);
+  }
+
+  .kicker {
+    color: #ffd65a;
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .official-title {
+    margin-top: 1rem;
+    font-family: var(--font-narrow);
+    font-size: clamp(4.5rem, 10vw, 10rem);
+    font-weight: 1000;
+    line-height: 0.84;
+    text-transform: uppercase;
+  }
+
+  .official-text {
+    margin-top: 1.75rem;
+    max-width: 48rem;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: clamp(1rem, 1.4vw, 1.22rem);
+    line-height: 1.75;
+  }
+
+  .character-section {
+    display: grid;
+    min-height: 100vh;
+    grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 6rem);
+    padding: clamp(5rem, 10vw, 9rem) clamp(1.5rem, 6vw, 5rem);
+    background:
+      radial-gradient(circle at 20% 10%, rgb(255 62 165 / 0.16), transparent 34%),
+      #050505;
+  }
+
+  .character-section.reverse {
+    grid-template-columns: minmax(320px, 0.92fr) minmax(0, 1.08fr);
+  }
+
+
+  .character-section.reverse .character-image {
+    order: 2;
+  }
+
+  .character-image {
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    box-shadow: 0 34px 90px rgb(0 0 0 / 0.46);
+  }
+
+  .character-image img {
+    width: 100%;
+    min-height: min(720px, 78vh);
+    object-fit: cover;
+    scale: 1.08;
+  }
+
+  .character-content h2 {
+    margin-top: 1rem;
+    font-family: var(--font-narrow);
+    font-size: clamp(4rem, 8vw, 9rem);
+    font-weight: 1000;
+    line-height: 0.86;
+    text-transform: uppercase;
+  }
+
+  .character-content p:last-child {
+    margin-top: 1.5rem;
+    max-width: 42rem;
+    color: rgb(255 255 255 / 0.72);
+    font-size: clamp(1rem, 1.4vw, 1.22rem);
+    line-height: 1.72;
+  }
+
+  .location-track {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .location-card {
+    position: relative;
+    min-height: min(760px, 86vh);
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    isolation: isolate;
+  }
+
+  .location-card::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: "";
+    background:
+      linear-gradient(to top, rgb(0 0 0 / 0.94), rgb(0 0 0 / 0.08)),
+      linear-gradient(90deg, rgb(0 0 0 / 0.72), transparent 55%);
+  }
+
+  .location-card img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    scale: 1.12;
+  }
+
+  .location-card div {
+    position: absolute;
+    right: clamp(1.25rem, 5vw, 4rem);
+    bottom: clamp(1.25rem, 5vw, 4rem);
+    left: clamp(1.25rem, 5vw, 4rem);
+  }
+
+  .location-card span {
+    color: #ffd65a;
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .location-card h3 {
+    margin-top: 1rem;
+    font-family: var(--font-narrow);
+    font-size: clamp(4rem, 10vw, 10rem);
+    font-weight: 1000;
+    line-height: 0.84;
+    text-transform: uppercase;
+  }
+
+  .location-card p {
+    margin-top: 1.25rem;
+    max-width: 36rem;
+    color: rgb(255 255 255 / 0.76);
+    font-size: 1.15rem;
+    line-height: 1.65;
+  }
+
+  .video-frame {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    background: black;
+    box-shadow: 0 34px 90px rgb(0 0 0 / 0.42);
+  }
+
+  @media (max-width: 900px) {
+    .character-section,
+    .character-section.reverse {
+      grid-template-columns: 1fr;
+    }
+
+    .character-section.reverse .character-image {
+      order: 0;
+    }
+
+    .character-image img {
+      min-height: 420px;
+    }
+  }
+
+  .release-section {
+  position: relative;
+  isolation: isolate;
+  background: #050505;
+}
+
+.release-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.08;
+}
+
+.release-shadow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, #050505, rgba(0, 0, 0, 0.35), #050505),
+    radial-gradient(circle at center, rgba(255, 62, 165, 0.18), transparent 42%);
+}
+
+.release-content {
+  display: grid;
+  justify-items: center;
+}
+
+.release-title {
+  margin-top: 1rem;
+  font-family: var(--font-narrow);
+  font-size: clamp(4.5rem, 12vw, 12rem);
+  font-weight: 1000;
+  line-height: 0.82;
+  text-transform: uppercase;
+}
+
+.release-text {
+  margin-top: 2rem;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.platforms {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.platform-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 64px;
+  padding: 0 1.4rem;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  background: rgb(0 0 0 / 0.42);
+  backdrop-filter: blur(14px);
+}
+
+.platform-logo {
+  width: 34px;
+  height: 34px;
+  color: white;
+}
+
+.platform-card span {
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.menu-lines,
+.menu-lines::before,
+.menu-lines::after {
+  display: block;
+  width: 34px;
+  height: 5px;
+  background: white;
+  content: "";
+}
+
+.menu-lines {
+  position: relative;
+}
+
+.menu-lines::before,
+.menu-lines::after {
+  position: absolute;
+  left: 0;
+}
+
+.menu-lines::before {
+  top: -10px;
+}
+
+.menu-lines::after {
+  top: 10px;
+}
+
+vice-editorial-section {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: clamp(7rem, 12vw, 11rem) clamp(1.5rem, 6vw, 5rem);
+  background:
+    radial-gradient(circle at 82% 20%, rgba(85, 58, 130, 0.22), transparent 28%),
+    radial-gradient(circle at 18% 78%, rgba(255, 62, 165, 0.1), transparent 32%),
+    linear-gradient(135deg, #08080f 0%, #11101b 48%, #090910 100%);
+  isolation: isolate;
+}
+
+.vice-editorial-section::before {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  content: "";
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+}
+
+.vice-editorial-glow {
+  position: absolute;
+  right: -12vw;
+  top: 14vh;
+  z-index: -1;
+  width: 44vw;
+  height: 44vw;
+  border-radius: 999px;
+  background: rgba(120, 72, 180, 0.16);
+  filter: blur(80px);
+}
+
+.vice-editorial-content {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+
+.vice-editorial-content h1 {
+  margin: 0;
+  max-width: 980px;
+  font-family: var(--font-sans);
+  font-size: clamp(3.6rem, 7vw, 8rem);
+  font-weight: 1000;
+  line-height: 0.95;
+  color: #b83286;
+  text-transform: none;
+}
+
+.vice-editorial-content p {
+  margin-top: clamp(2rem, 4vw, 3.4rem);
+  max-width: 1120px;
+  color: #f04d86;
+  font-size: clamp(1.65rem, 3.2vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.28;
+}
+
+.full-logo-transition {
+  position: fixed;
+  left: 50%;
+  top: 34%;
+  z-index: 45;
+  width: min(300px, 46vw);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.88);
+  filter: drop-shadow(0 24px 32px rgb(0 0 0 / 0.45));
+}
+
+.vice-editorial-content {
+  position: relative;
+  z-index: 30;
+}
+
+.site-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: grid;
+  grid-template-columns: 52vw 1fr;
+  background: #10101a;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.site-menu.open {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.menu-preview {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(84, 151, 168, 0.88), rgba(90, 64, 93, 0.88)),
+    #284c5f;
+}
+
+.menu-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.25s ease, transform 0.45s ease;
+}
+
+.site-menu.has-image .menu-preview img {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.menu-preview-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(320px, 34vw);
+  color: white;
+  transform: translate(-50%, -50%);
+}
+
+.site-menu.has-image .menu-preview-logo {
+  opacity: 0;
+}
+
+.menu-panel {
+  position: relative;
+  padding: 56px 72px;
+  background: #12111b;
+}
+
+.menu-close {
+  position: absolute;
+  top: 56px;
+  right: 56px;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: white;
+  font-size: 3rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.menu-tabs {
+  display: flex;
+  gap: 22px;
+  margin-bottom: 90px;
+}
+
+.menu-tab {
+  min-height: 58px;
+  padding: 0 30px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: white;
+  font-size: 1rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.menu-tab.active {
+  background: white;
+  color: #111;
+}
+
+.menu-list {
+  display: none;
+}
+
+.menu-list.active {
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+}
+
+.menu-link {
+  width: max-content;
+  color: white;
+  font-family: var(--font-narrow);
+  font-size: clamp(2.6rem, 4vw, 5rem);
+  font-weight: 1000;
+  line-height: 0.98;
+  text-transform: uppercase;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.menu-link:hover {
+  color: #fff6b8;
+  transform: translateX(8px);
+}
+
+</style>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  window.history.scrollRestoration = "manual";
+
+  gsap.set("#logo-mask", {
+    autoAlpha: 1,
+    maskSize: "clamp(5000vh, 3500%, 0vh)",
+  });
+
+  gsap.set("#hero-key", {
+    scale: 1.25,
+    autoAlpha: 1,
+  });
+
+  gsap.set("#hero-key-logo, #hero-footer, #hero-play-button, #hero-ui", {
+    autoAlpha: 1,
+    clearProps: "transform",
+  });
+
+  gsap.set("#content", {
+    y: 0,
+    autoAlpha: 1,
+  });
+
+  const introTl = gsap.timeline({
+    defaults: {
+      ease: "none",
+    },
+    scrollTrigger: {
+      trigger: "#intro-scroll-space",
+      start: "top top",
+      end: "bottom top",
+      scrub: 1,
+      invalidateOnRefresh: true,
+      onLeave: () => {
+  gsap.set("#logo-mask", {
+    autoAlpha: 0,
+    pointerEvents: "none",
+  });
+},
+      onEnterBack: () => {
+        gsap.set("#logo-mask", {
+          autoAlpha: 1,
+        });
+      },
+    },
+  });
+
+introTl
+  .to("#hero-key", { scale: 1, duration: 0.7 }, 0)
+  .to("#hero-key-logo", { autoAlpha: 0, duration: 0.22 }, 0)
+  .to("#hero-footer", { autoAlpha: 0, y: 40, duration: 0.22 }, 0)
+  .to("#hero-play-button", { autoAlpha: 0, scale: 0.7, duration: 0.22 }, 0)
+  .to("#logo-mask", { maskSize: "clamp(12vh, 14%, 18vh)", duration: 0.45 }, 0.05)
+  .to("#hero-key", { autoAlpha: 0, duration: 0.1 }, 0.48)
+.to("#logo-mask", { autoAlpha: 0, pointerEvents: "none", duration: 0.06 }, 0.58)
+.to("#full-logo-transition", {
+  autoAlpha: 1,
+  scale: 1,
+  duration: 0.16,
+  ease: "power2.out",
+}, 0.62)
+.to("#full-logo-transition", {
+  autoAlpha: 0,
+  scale: 0.9,
+  y: -18,
+  duration: 0.14,
+  ease: "power2.inOut",
+}, 0.82);
+
+
+
+  gsap.utils.toArray(".reveal").forEach((element) => {
+    gsap.from(element, {
+      y: 78,
+      opacity: 0,
+      duration: 0.95,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: element,
+        start: "top 84%",
+        toggleActions: "play none none reverse",
+      },
+    });
+  });
+
+  gsap.utils.toArray(".section-bg:not(.story-bg)").forEach((image) => {
+  gsap.to(image, {
+    yPercent: 9,
+    scale: 1,
+    ease: "none",
+    scrollTrigger: {
+      trigger: image.parentElement,
+      start: "top bottom",
+      end: "bottom top",
+      scrub: true,
+    },
+  });
+});
+
+  gsap.utils.toArray(".character-image img, .location-card img").forEach((image) => {
+    gsap.to(image, {
+      scale: 1,
+      ease: "none",
+      scrollTrigger: {
+        trigger: image.parentElement,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: true,
+      },
+    });
+  });
+
+  document.querySelector("#hero-trailer-button")?.addEventListener("click", () => {
+    document.querySelector("#trailer")?.scrollIntoView({ behavior: "smooth" });
+  });
+
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      window.scrollTo(0, 0);
+      ScrollTrigger.refresh();
+    }, 100);
+  });
+
+const menu = document.querySelector("#site-menu");
+const menuButton = document.querySelector("#menu-button");
+const menuClose = document.querySelector("#menu-close");
+const previewImage = document.querySelector("#menu-preview-image");
+
+menuButton?.addEventListener("click", () => {
+  menu?.classList.add("open");
+  document.body.style.overflow = "hidden";
+});
+
+menuClose?.addEventListener("click", () => {
+  menu?.classList.remove("open");
+  document.body.style.overflow = "";
+});
+
+document.querySelectorAll(".menu-tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    const selected = tab.dataset.menuTab;
+
+    document.querySelectorAll(".menu-tab").forEach((item) => {
+      item.classList.toggle("active", item === tab);
+    });
+
+    document.querySelectorAll(".menu-list").forEach((list) => {
+      list.classList.toggle("active", list.dataset.menuList === selected);
+    });
+  });
+});
+
+document.querySelectorAll(".menu-link").forEach((link) => {
+  link.addEventListener("mouseenter", () => {
+    const image = link.dataset.image;
+
+    if (!previewImage || !image || !menu) return;
+
+    previewImage.src = image;
+    menu.classList.add("has-image");
+  });
+});
+</script>
